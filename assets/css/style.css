@@ -1,0 +1,1046 @@
+/* ============================================
+   ESTILOS GENERALES Y VARIABLES
+   ============================================ */
+
+/* Variables CSS para mantener consistencia en colores y medidas */
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+    --success-color: #198754;
+    --info-color: #0dcaf0;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Reset y configuración básica */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    line-height: 1.6;
+    color: var(--dark-color);
+    overflow-x: hidden; /* Evita scroll horizontal */
+}
+
+/* Smooth scroll para toda la página */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ============================================
+   NAVEGACIÓN
+   ============================================ */
+
+/* Estilos personalizados para la navbar */
+.navbar {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.navbar-brand i {
+    margin-right: 0.5rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   SECCIÓN HERO (INICIO)
+   ============================================ */
+
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    min-height: 100vh;
+    /* FLEXBOX: Usamos flexbox para centrar el contenido */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.hero-content {
+    /* Animación de entrada */
+    animation: fadeInUp 1s ease-out;
+}
+
+/* Imagen de perfil (ícono grande) */
+.hero-image i {
+    font-size: 10rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Foto de perfil real en Hero */
+.profile-photo {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 8px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    margin-bottom: 2rem;
+    transition: transform 0.3s ease;
+}
+
+.profile-photo:hover {
+    transform: scale(1.05);
+}
+
+.hero-section h1 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+}
+
+/* FLEXBOX: Botones alineados horizontalmente */
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap; /* Permite que se ajusten en pantallas pequeñas */
+}
+
+.hero-buttons .btn {
+    transition: all 0.3s ease;
+}
+
+.hero-buttons .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* ============================================
+   TÍTULOS DE SECCIÓN
+   ============================================ */
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.section-title i {
+    margin-right: 1rem;
+    color: var(--primary-color);
+}
+
+/* Línea decorativa debajo del título */
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60%;
+    height: 4px;
+    background: var(--primary-color);
+    margin: 0.5rem auto 0;
+    border-radius: 2px;
+}
+
+/* ============================================
+   SECCIÓN SOBRE MÍ
+   ============================================ */
+
+.about-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    height: 100%;
+}
+
+/* Contenedor de foto en sección Sobre Mí */
+.about-photo-container {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.about-photo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--primary-color);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.about-photo:hover {
+    transform: scale(1.05);
+}
+
+.about-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+/* Lista de información personal */
+.info-list {
+    margin-top: 2rem;
+}
+
+/* FLEXBOX: Cada item de info alineado con ícono */
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+/* FLEXBOX: Grid de estadísticas */
+.stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.stat-card {
+    /* FLEXBOX: Cada tarjeta es un contenedor flex */
+    flex: 1 1 calc(50% - 0.5rem); /* 2 columnas en desktop */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.stat-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.stat-card i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.stat-card h4 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.stat-card p {
+    margin: 0;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* ============================================
+   LÍNEA DE TIEMPO (EXPERIENCIA)
+   ============================================ */
+
+.timeline {
+    position: relative;
+    padding: 2rem 0;
+}
+
+/* Línea vertical de la timeline */
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--primary-color);
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 80px;
+    padding-bottom: 3rem;
+}
+
+/* Círculo marcador en la línea */
+.timeline-marker {
+    position: absolute;
+    left: 18px;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    background: white;
+    border: 4px solid var(--primary-color);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.timeline-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    transform: translateX(5px);
+}
+
+.timeline-date {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.timeline-content h4 {
+    color: var(--dark-color);
+    margin-bottom: 0.25rem;
+}
+
+.timeline-content h5 {
+    color: var(--secondary-color);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.timeline-content h6 {
+    color: var(--dark-color);
+    font-size: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Lista de experiencia */
+.experience-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.experience-list li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    line-height: 1.6;
+}
+
+.experience-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* FLEXBOX: Tags de tecnologías */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.tag {
+    background: var(--light-color);
+    color: var(--dark-color);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    border: 1px solid #dee2e6;
+}
+
+/* Habilidades adquiridas del trabajo */
+.skills-from-work {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.skills-from-work h4 {
+    color: var(--primary-color);
+}
+
+/* FLEXBOX: Badges de habilidades */
+.skill-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1.5rem 1rem;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    height: 100%;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.skill-badge:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.skill-badge i {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.skill-badge span {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* ============================================
+   TARJETAS DE EDUCACIÓN
+   ============================================ */
+
+.education-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    height: 100%;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.education-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.education-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    /* FLEXBOX: Centrar el ícono */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.education-icon i {
+    font-size: 2.5rem;
+}
+
+.education-card h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.education-card h5 {
+    color: var(--secondary-color);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+/* ============================================
+   TABLA DE HABILIDADES
+   ============================================ */
+
+.skills-table {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.skills-table thead {
+    background: var(--primary-color);
+    color: white;
+}
+
+.skills-table thead th {
+    font-weight: 600;
+    padding: 1rem;
+    border: none;
+}
+
+.skills-table tbody tr {
+    transition: all 0.3s ease;
+}
+
+.skills-table tbody tr:hover {
+    background: #f8f9fa;
+    transform: scale(1.02);
+}
+
+.skills-table td {
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+.skills-table i {
+    margin-right: 0.5rem;
+    font-size: 1.2rem;
+}
+
+/* ============================================
+   BARRAS DE PROGRESO
+   ============================================ */
+
+.skill-item {
+    margin-bottom: 2rem;
+}
+
+/* FLEXBOX: Header de la habilidad */
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.progress {
+    height: 25px;
+    border-radius: 15px;
+    overflow: visible;
+    background: #e9ecef;
+}
+
+.progress-bar {
+    border-radius: 15px;
+    transition: width 1.5s ease;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+/* ============================================
+   FORMULARIO DE CONTACTO
+   ============================================ */
+
+.contact-form {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+}
+
+.form-label i {
+    color: var(--primary-color);
+    margin-right: 0.5rem;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border: 2px solid #e0e0e0;
+    padding: 0.75rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Tarjetas de información de contacto */
+.contact-info-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.contact-info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.contact-info-card i {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.contact-info-card h5 {
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+    margin-top: 3rem;
+}
+
+/* Enlaces sociales con FLEXBOX */
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin: 0 0.5rem;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    background: white;
+    color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+/* ============================================
+   BOTÓN SCROLL TO TOP
+   ============================================ */
+
+.btn-scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    /* FLEXBOX: Centrar el ícono */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.btn-scroll-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.btn-scroll-top:hover {
+    background: var(--dark-color);
+    transform: translateY(-5px);
+}
+
+.btn-scroll-top i {
+    font-size: 1.5rem;
+}
+
+/* ============================================
+   ANIMACIONES
+   ============================================ */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   MEDIA QUERIES - RESPONSIVE DESIGN
+   ============================================ */
+
+/* ===========================================
+   TABLET (768px - 1024px)
+   =========================================== */
+
+@media (max-width: 1024px) and (min-width: 768px) {
+    
+    /* Hero section ajustado para tablet */
+    .hero-image i {
+        font-size: 8rem;
+    }
+    
+    /* Foto de perfil en tablet */
+    .profile-photo {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .about-photo {
+        width: 160px;
+        height: 160px;
+    }
+    
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+    
+    /* Títulos de sección más pequeños */
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    /* Stats grid: 2 columnas en tablet */
+    .stat-card {
+        flex: 1 1 calc(50% - 0.5rem);
+    }
+    
+    /* Timeline ajustada */
+    .timeline::before {
+        left: 20px;
+    }
+    
+    .timeline-marker {
+        left: 8px;
+    }
+    
+    .timeline-item {
+        padding-left: 60px;
+    }
+    
+    /* Tarjetas de educación: 2 columnas */
+    .education-card {
+        margin-bottom: 1rem;
+    }
+    
+    /* Tabla responsive */
+    .skills-table {
+        font-size: 0.9rem;
+    }
+    
+    /* Formulario de contacto */
+    .contact-form {
+        padding: 2rem;
+    }
+}
+
+/* ===========================================
+   MÓVIL (menos de 768px)
+   =========================================== */
+
+@media (max-width: 767px) {
+    
+    /* Navegación móvil */
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    .nav-link {
+        padding: 0.5rem 0 !important;
+        text-align: center;
+    }
+    
+    /* Hero section para móvil */
+    .hero-section {
+        min-height: 80vh;
+        padding: 1rem;
+    }
+    
+    .hero-image i {
+        font-size: 6rem;
+    }
+    
+    /* Foto de perfil más pequeña en móvil */
+    .profile-photo {
+        width: 180px;
+        height: 180px;
+        border: 6px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .about-photo {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    /* Botones hero: vertical en móvil */
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .hero-buttons .btn {
+        width: 100%;
+    }
+    
+    /* Títulos de sección */
+    .section-title {
+        font-size: 1.75rem;
+    }
+    
+    .section-title i {
+        display: block;
+        margin: 0 auto 0.5rem;
+    }
+    
+    /* Stats grid: 1 columna en móvil */
+    .stats-grid {
+        flex-direction: column;
+    }
+    
+    .stat-card {
+        flex: 1 1 100%;
+    }
+    
+    /* Timeline simplificada para móvil */
+    .timeline::before {
+        left: 15px;
+    }
+    
+    .timeline-marker {
+        left: 3px;
+        width: 24px;
+        height: 24px;
+    }
+    
+    .timeline-item {
+        padding-left: 50px;
+        padding-bottom: 2rem;
+    }
+    
+    .timeline-content {
+        padding: 1.5rem;
+    }
+    
+    .timeline-content h4 {
+        font-size: 1.1rem;
+    }
+    
+    /* Lista de experiencia más compacta */
+    .experience-list li {
+        font-size: 0.95rem;
+        padding: 0.4rem 0;
+        padding-left: 1.5rem;
+    }
+    
+    /* Badges de habilidades */
+    .skill-badge {
+        padding: 1.25rem 0.75rem;
+    }
+    
+    .skill-badge i {
+        font-size: 2rem;
+    }
+    
+    .skill-badge span {
+        font-size: 0.85rem;
+    }
+    
+    /* Tags más pequeños */
+    .tags {
+        gap: 0.3rem;
+    }
+    
+    .tag {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.5rem;
+    }
+    
+    /* Tarjetas de educación: 1 columna */
+    .education-icon {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .education-icon i {
+        font-size: 2rem;
+    }
+    
+    /* Tabla responsive: scroll horizontal */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .skills-table {
+        font-size: 0.85rem;
+        min-width: 600px; /* Fuerza scroll horizontal */
+    }
+    
+    .skills-table td,
+    .skills-table th {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    /* Barras de progreso */
+    .skill-header {
+        font-size: 0.9rem;
+    }
+    
+    .progress {
+        height: 20px;
+    }
+    
+    /* Formulario de contacto */
+    .contact-form {
+        padding: 1.5rem;
+    }
+    
+    .form-control,
+    .form-select {
+        padding: 0.6rem;
+        font-size: 0.95rem;
+    }
+    
+    /* Botones del formulario: verticales */
+    .contact-form .d-md-flex {
+        flex-direction: column !important;
+    }
+    
+    .contact-form .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Tarjetas de contacto */
+    .contact-info-card {
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .contact-info-card i {
+        font-size: 2rem;
+    }
+    
+    /* Footer */
+    .footer {
+        text-align: center !important;
+    }
+    
+    .footer .row > div {
+        text-align: center !important;
+    }
+    
+    .social-link {
+        margin: 0.5rem;
+    }
+    
+    /* Botón scroll top */
+    .btn-scroll-top {
+        width: 45px;
+        height: 45px;
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .btn-scroll-top i {
+        font-size: 1.2rem;
+    }
+}
+
+/* ===========================================
+   MÓVIL PEQUEÑO (menos de 480px)
+   =========================================== */
+
+@media (max-width: 480px) {
+    
+    /* Ajustes adicionales para pantallas muy pequeñas */
+    .hero-section h1 {
+        font-size: 1.75rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .stat-card {
+        padding: 1.5rem;
+    }
+    
+    .stat-card h4 {
+        font-size: 2rem;
+    }
+    
+    .about-card,
+    .timeline-content,
+    .education-card {
+        padding: 1.25rem;
+    }
+    
+    .contact-form {
+        padding: 1rem;
+    }
+}
+
+/* ============================================
+   MODO IMPRESIÓN (para cuando se imprima la página)
+   ============================================ */
+
+@media print {
+    
+    /* Ocultar elementos no necesarios en impresión */
+    .navbar,
+    .hero-buttons,
+    .btn-scroll-top,
+    #contactForm,
+    .footer .social-link {
+        display: none !important;
+    }
+    
+    /* Ajustar colores para impresión */
+    .hero-section {
+        background: white !important;
+        color: black !important;
+        page-break-after: always;
+    }
+    
+    /* Evitar que las secciones se corten */
+    section {
+        page-break-inside: avoid;
+    }
+    
+    /* Simplificar sombras y efectos */
+    .timeline-content,
+    .education-card,
+    .about-card {
+        box-shadow: none !important;
+        border: 1px solid #ddd;
+    }
+}
